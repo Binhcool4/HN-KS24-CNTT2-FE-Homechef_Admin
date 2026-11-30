@@ -6,7 +6,7 @@ import ProductFilter from '../components/ProductFilter';
 import ProductTable from '../components/ProductTable';
 import Pagination from '../components/Pagination';
 import ConfirmDialog from '../components/ConfirmDialog';
-
+import useProductSearch from '../hooks/useProductSearch';
 import { useToast } from '../context/ToastContext';
 
 const LIMIT = 10;

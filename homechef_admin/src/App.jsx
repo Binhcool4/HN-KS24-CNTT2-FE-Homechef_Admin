@@ -3,7 +3,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { ToastProvider } from "./context/ToastContext";
 import Layout from "./components/Layout";
 import ProductListPage from "./pages/ProductListPage";
-
+import ProductNewPage from './pages/ProductNewPage';
+import ProductEditPage from './pages/ProductEditPage';
 
 // Xoá đoạn return bên dưới khi bắt đầu làm bài.
 export default function App() {
@@ -14,7 +15,8 @@ export default function App() {
           <Route index element={<Navigate to="/products" replace />} />
           <Route path="products" element={<ProductListPage />} />
           <Route path="products/new" element={<ProductNewPage />} />
-
+          <Route path="products/:id/edit" element={<ProductEditPage />} />
+          <Route path="*" element={<Navigate to="/products" replace />} />
         </Route>
       </Routes>
     </ToastProvider>

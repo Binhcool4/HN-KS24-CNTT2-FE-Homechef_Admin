@@ -14,7 +14,7 @@ export default function ProductRow({ product, categoriesMap, onEdit, onDelete })
       <td data-label="Giá" className="cell-price">{formatCurrency(product.price)}</td>
       <td data-label="Tồn kho" className="cell-stock">
         {product.stock === 0 ? (
-          <span className="stock-out">Hết hàng</span>
+          <span className="stock-out">Cháy hàng</span>
         ) : (
           product.stock
         )}

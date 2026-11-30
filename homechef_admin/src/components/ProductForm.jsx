@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axiosClient';
 
-const SKU_REGEX = /^[A-Z]{3}-\d{4}$/;
+const SKU_REGEX = /^[A-Z]{3}\d{5}$/;
 
 export default function ProductForm({ initialData = null, onSubmit, isSubmitting, serverErrors = {}, formError = '' }) {
   const [form, setForm] = useState({
@@ -64,7 +64,7 @@ export default function ProductForm({ initialData = null, onSubmit, isSubmitting
     }
 
     if (!form.sku || !SKU_REGEX.test(form.sku)) {
-      newErrors.sku = 'SKU bắt buộc đúng dạng ABC-1234 (3 chữ in hoa, gạch ngang, 4 chữ số)';
+      newErrors.sku = 'SKU bắt buộc đúng dạng ABC12345 (3 chữ in hoa, 5 chữ số)';
     }
 
     if (!form.category) {
@@ -135,7 +135,7 @@ export default function ProductForm({ initialData = null, onSubmit, isSubmitting
           type="text"
           value={form.sku}
           onChange={handleChange}
-          placeholder="Ví dụ: KEY-0001"
+          placeholder="Ví dụ: NOC00001"
           className={errors.sku ? 'input-error' : ''}
         />
         {errors.sku && (
